@@ -1,3 +1,21 @@
-from django.shortcuts import render
 
-# Create your views here.
+from django.db import models
+from authentications.models import UserProfile
+from administration.models import Course
+# Create your models here.
+
+class Teacher(models.Model):
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        blank=True,
+        null=True,
+        related_name='admin_profile'
+    )
+    designation = models.CharField(max_length=200, blank=True, null=True)
+    course = models.ManyToManyField(Course, on_delete=models.SET_NULL, blank=True, null=True)
+
+
+    def __str__(self):
+        return self.user.email if self.user else "No User"
+

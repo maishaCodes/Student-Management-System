@@ -9,11 +9,13 @@ from .models import OTP
 from .serializers import (
     CustomUserCreateSerializer,
     OTPSerializer,
-    LoginSerializer
+    LoginSerializer,
+    UserProfileSerializer
 )
 from rest_framework_simplejwt.tokens import RefreshToken
 from django.core.mail import EmailMultiAlternatives
 from django.template.loader import render_to_string
+from .models import UserProfile
 
 import random
 
@@ -92,10 +94,8 @@ def user_profile(request):
         print("Profile created for user:", request.user.email)
 
     if request.method == 'GET':
-        subscription = Subscription.objects.get(user=request.user)
-        serializer = SubscriptionSerializer(subscription)
-        print("Subscription serializer data:", serializer.data)
-        # serializer = UserProfileSerializer(profile)
+        subscription = UserProfile.objects.get(user=request.user)
+        serializer = UserProfileSerializer(profile)
         return Response(serializer.data)
 
     if request.method == 'PUT':
